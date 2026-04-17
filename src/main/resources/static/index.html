@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Inventory Admin</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>📦 Inventory</h2>
+  <ul>
+    <li onclick="loadProducts()">Products</li>
+    <li onclick="loadDashboard()">Dashboard</li>
+  </ul>
+</div>
+
+<div class="main">
+
+  <h1>Admin Dashboard</h1>
+
+  <div id="dashboard" class="cards"></div>
+
+  <div class="form">
+    <h2>Add Product</h2>
+    <input id="name" placeholder="Name">
+    <input id="sku" placeholder="SKU">
+    <input id="price" placeholder="Price">
+    <input id="quantity" placeholder="Quantity">
+    <button onclick="addProduct()">Add Product</button>
+  </div>
+
+  <div class="table">
+    <h2>📦 Inventory</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>SKU</th>
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="productTable"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
