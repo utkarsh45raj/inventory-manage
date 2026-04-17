@@ -1,145 +1,151 @@
-# Inventory Management System
+# 📦 Inventory Management System
 
-A production-ready REST API built with **Java 17 + Spring Boot 3**, demonstrating clean architecture, JPA relationships, and core backend patterns for internship readiness.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Language | Java 17 |
-| Framework | Spring Boot 3.2 |
-| ORM | Spring Data JPA + Hibernate |
-| Database | H2 (dev) / MySQL (prod) |
-| Boilerplate | Lombok |
-| API Docs | SpringDoc OpenAPI (Swagger UI) |
-| Testing | JUnit 5 + Mockito |
+A full-stack Inventory Management System built using **Spring Boot, JPA, and H2 Database**, with a simple and responsive frontend using **HTML, CSS, and JavaScript**.
 
 ---
 
-## Architecture
+## 🚀 Features
+
+* 📊 Add, view, and delete products
+* 🧾 Product details: Name, SKU, Price, Quantity
+* ⚡ Real-time updates without page reload
+* 🧠 Backend validation using DTOs
+* 🗄️ In-memory database (H2) for fast development
+* 🔗 RESTful APIs
+* 🎨 Clean admin dashboard UI
+
+---
+
+## 🛠️ Tech Stack
+
+### Backend
+
+* Java 17
+* Spring Boot
+* Spring Data JPA
+* Hibernate
+* H2 Database
+
+### Frontend
+
+* HTML
+* CSS
+* JavaScript (Fetch API)
+
+### Tools
+
+* Maven
+* Eclipse IDE
+* Git & GitHub
+
+---
+
+## 📁 Project Structure
 
 ```
-Controller → Service → Repository → Database
-```
-
-- **Controller** — handles HTTP requests, delegates to Service
-- **Service** — all business logic lives here (`@Transactional`)
-- **Repository** — Spring Data JPA, zero boilerplate SQL
-- **Model** — JPA entities with full relationship mapping
-- **Exception** — `@RestControllerAdvice` for global error responses
-- **Config** — `DataSeeder` for demo data, `OpenApiConfig` for Swagger
-
----
-
-## Entity Relationships
-
-```
-Category  ──< Product >── Supplier
-                │
-                └──── WarehouseLocation   (One-to-One)
-                │
-                └──── StockTransaction[]  (One-to-Many)
-```
-
-| Pattern | Relationship |
-|---------|-------------|
-| Many-to-One | Many Products → One Category |
-| Many-to-One | Many Products → One Supplier |
-| One-to-One | One Product ↔ One WarehouseLocation |
-| One-to-Many | One Product → Many StockTransactions |
-
----
-
-## Key Features
-
-### 1. Product Catalog — Full CRUD
-- `GET /api/products` — list all
-- `POST /api/products` — create with validation
-- `PUT /api/products/{id}` — update
-- `DELETE /api/products/{id}` — delete
-
-### 2. Stock Alerts
-- `GET /api/products/low-stock` — returns products where `quantity < minimumThreshold`
-- Business rule lives in `Product.isLowStock()` and `ProductRepository.findLowStockProducts()` (custom JPQL)
-
-### 3. Supplier Mapping
-- Each product links to a Supplier via `@ManyToOne`
-- `GET /api/suppliers` — know who to call when stock is low
-
-### 4. Transaction History
-- Every stock change is recorded automatically
-- `GET /api/products/{id}/transactions` — full audit trail per product
-- `GET /api/products/transactions` — global history
-
-### 5. Dashboard Summary
-- `GET /api/products/dashboard/summary` — total products, low stock count, alerts
-
----
-
-## Running Locally
-
-```bash
-# Clone and run
-./mvnw spring-boot:run
-
-# Swagger UI
-http://localhost:8080/swagger-ui.html
-
-# H2 Console (in-memory DB browser)
-http://localhost:8080/h2-console
-# JDBC URL: jdbc:h2:mem:inventorydb  |  User: sa  |  Password: (empty)
+inventory-management
+│
+├── src/main/java/com/inventory
+│   ├── controller
+│   ├── service
+│   ├── repository
+│   ├── model
+│   ├── dto
+│   ├── config
+│   └── exception
+│
+├── src/main/resources
+│   ├── static
+│   │   ├── index.html
+│   │   ├── script.js
+│   │   └── style.css
+│   └── application.properties
+│
+├── pom.xml
+└── README.md
 ```
 
 ---
 
-## Sample API Calls
+## ⚙️ Setup & Run Locally
 
-```bash
-# Get all products
-GET http://localhost:8080/api/products
+### 1️⃣ Clone the repository
 
-# Get low stock alerts
-GET http://localhost:8080/api/products/low-stock
+```
+git clone https://github.com/your-username/inventory-management.git
+cd inventory-management
+```
 
-# Add stock to product ID 1
-POST http://localhost:8080/api/products/1/stock/adjust
+### 2️⃣ Run the application
+
+```
+mvn spring-boot:run
+```
+
+### 3️⃣ Open in browser
+
+```
+http://localhost:8080/index.html
+```
+
+---
+
+## 🔌 API Endpoints
+
+| Method | Endpoint             | Description      |
+| ------ | -------------------- | ---------------- |
+| GET    | `/api/products`      | Get all products |
+| POST   | `/api/products`      | Add new product  |
+| DELETE | `/api/products/{id}` | Delete product   |
+
+---
+
+## 🧪 Sample Request (POST)
+
+```
+POST /api/products
+```
+
+```json
 {
-  "quantity": 10,
-  "type": "STOCK_IN",
-  "notes": "Restocked from supplier"
-}
-
-# Remove stock
-POST http://localhost:8080/api/products/1/stock/adjust
-{
-  "quantity": -5,
-  "type": "STOCK_OUT",
-  "notes": "Sold to customer"
+  "name": "Laptop",
+  "sku": "SKU-001",
+  "price": 50000,
+  "quantity": 10
 }
 ```
 
 ---
 
-## Interview Talking Points
+## 📌 Notes
 
-| Topic | How This Project Shows It |
-|-------|--------------------------|
-| OOP | Entity inheritance, encapsulation, `isLowStock()` business method |
-| Spring DI | `@RequiredArgsConstructor` constructor injection throughout |
-| JPA Relationships | ManyToOne, OneToOne, cascades, lazy/eager loading |
-| Transaction Management | `@Transactional` on all write operations in Service |
-| Exception Handling | `@RestControllerAdvice` + custom exceptions |
-| Clean Architecture | Controller → Service → Repository separation |
-| DTO Pattern | `ProductRequestDTO` separates API contract from JPA entity |
-| Custom JPQL | `findLowStockProducts()` query in repository |
-| Testing | Unit tests with Mockito, no Spring context needed |
+* Uses **H2 in-memory database**, so data resets after restart
+* For production, switch to MySQL or PostgreSQL
+* Ensure backend is running before using frontend
 
 ---
 
-## Switching to MySQL (Production)
+## 🌐 Deployment
 
-1. Comment out H2 dependency in `pom.xml`, uncomment MySQL
-2. In `application.properties`, comment H2 block, uncomment MySQL block
-3. Update credentials and run — Hibernate auto-creates tables via `ddl-auto=update`
+* Backend deployed on Render
+* Frontend served via Spring Boot static resources
+
+---
+
+## 📈 Future Improvements
+
+* 🔐 Authentication & Authorization
+* 📊 Dashboard analytics (charts)
+* 🛒 Category & Supplier management
+* 🗄️ MySQL/PostgreSQL integration
+* ✏️ Edit/Update product feature
+
+---
+
+## 👨‍💻 Author
+
+**Utkarsh Raj**
+
+* Java Backend & Full Stack Developer
+
+---
